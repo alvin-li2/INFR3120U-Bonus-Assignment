@@ -1,0 +1,61 @@
+<%- include ../partials/header.ejs %>
+    <%- include ../partials/main_nav.ejs %>
+        <!--Main content-->
+        <main class="container">
+            <div class="row">
+                <div class="offset-md-1 col-md-10">
+                    <h1>
+                        <%= title %>
+                    </h1>
+                    <br>
+                    <% if(typeof displayName == 'string' && displayName) { %> 
+                        <a href="/workout/add" class="btn btn-btn-primary role=button">
+                            <i class="fa-solid fa-plus"></i> Add a workout
+                        </a>
+                        <br>
+                    <%}%>
+                    <table class="table table-bordered table-striped table-hover">
+                        <!--Header Row-->
+                        <tr>
+                            <th class="text-center col-3">Excercise</th>
+                            <th class="text-center col-2">Reps</th>
+                            <th class="text-center col-2">Sets</th>
+                            <th class="text-center col-2">Weight LBs</th>
+                        </tr>
+                        <!--Columns-->
+                        <% for(let count=0;count<workoutInformation.length;count++) { %>
+                            <tr>
+                                <td class="text-center col-3">
+                                    <%= workoutInformation[count].Excercise %>
+                                </td>
+                                <td class="text-center col-2">
+                                    <%= workoutInformation[count].Reps %>
+                                </td>
+                                <td class="text-center col-2">
+                                    <%= workoutInformation[count].Sets %>
+                                </td>
+                                <td class="text-center col-2">
+                                    <%= workoutInformation[count].Weight %>
+                                </td>
+                                <% if(typeof displayName == 'string' && displayName) { %> 
+                                <td class="text-center col-1">
+                                    <a href="/workout/edit/<%= workoutInformation[count]._id %>"
+                                        class="btn btn-primary btn-sm">
+                                        <i class="fa-regular fa-pen-to-square"></i> Edit</a>
+                                </td>
+                                <td class="text-center col-1">
+                                    <a href="/workout/delete/<%= workoutInformation[count]._id %>"
+                                        class="btn btn-danger btn-sm" <%# AI (ChatGPT) was used to create this line of
+                                        code below %>
+                                        onclick="return confirm('Are you sure you want to delete this workout?');">
+                                        Delete <i class="fa-solid fa-delete-left"></i>
+                                    </a>
+                                </td>
+                                <%} %>
+                            </tr>
+                            <%} %>
+                    </table>
+                </div>
+            </div>
+        </main>
+        <%- include ../partials/footer.ejs %>

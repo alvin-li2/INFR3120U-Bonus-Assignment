@@ -1,0 +1,49 @@
+<!--navbar-->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Workout Tracker</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
+      aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="drawer-body mb-2 md:mb-0">
+      <ul class="navbar-nav ms-auto">
+        <% if(typeof displayName=='string' && displayName) { %>
+          <li class="nav-item"></li>
+          <li class='navbar-text'>
+            <i class="fas fa-lg fa-user"></i>
+            Welcome, <%= displayName %>
+          <li class='navbar-item'>
+            <a href="/logout" class="nav-link">
+              <i class="fas fa-lg fa-signout-alt"></i> Logout
+            </a>
+          </li>
+          <%} else { %>
+            <li class="nav-item">
+              <a href="/login" class="nav-link">
+                <i class="fas fa-lg fa-sign-in-alt"></i> Login
+              </a>
+            </li>
+            <% } %>
+              </li>
+              <li class="nav-item">
+                <% if (title=="Home" ) { %>
+                  <a class="nav-link active" aria-current="page" href="/home"><i class="fa-solid fa-house-chimney"></i>
+                    Home</a>
+                  <% } else { %>
+                    <a class="nav-link" aria-current="page" href="/home"><i class="fa-solid fa-house-chimney"></i>
+                      Home</a>
+                    <% } %>
+              </li>
+              <li class="nav-item">
+                <% if (title=="Workouts" ) { %>
+                  <a class="nav-link active" aria-current="page" href="/workout"><i class="fa-solid fa-dumbbell"></i>
+                    Workout</a>
+                  <% } else { %>
+                    <a class="nav-link" aria-current="page" href="/workout"><i class="fa-solid fa-dumbbell"></i>
+                      Workout</a>
+                    <% } %>
+              </li>
+    </div>
+  </div>
+</nav>

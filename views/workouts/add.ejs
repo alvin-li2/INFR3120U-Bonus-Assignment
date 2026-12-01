@@ -1,0 +1,41 @@
+<%- include ../partials/header.ejs %>
+    <%- include ../partials/main_nav.ejs %>
+        <!-- Content for add page -->
+        <div class="container">
+            <div class="row">
+                <div class="offset-md-3 col-md-6">
+                    <h1>
+                        <%= title %>
+                    </h1>
+                    <form class="form" method="post">
+                        <div class="form-group">
+                            <label for="excerciseName">Name of the Excercise</label>
+                            <input type="text" class="form-control" id="excerciseName"
+                                placeholder="Enter the excercise name" name="Excercise" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="repAmount">Amount of Reps</label>
+                            <input type="text" class="form-control" id="repAmount"
+                                placeholder="Enter the amount of reps" name="Reps" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="setAmount">Amount of Sets</label>
+                            <input type="text" class="form-control" id="setAmount"
+                                placeholder="Enter the amount of sets" name="Sets" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="WeightInLBs">Weight in LBs</label>
+                            <input type="text" class="form-control" id="WeightInLBs"
+                                placeholder="Enter the weight in pounds" name="Weight" required>
+                        </div>
+                        <button class="btn-btn-primary" type="submit">
+                            <i class="fa-solid fa-check-to-slot"></i> Submit
+                        </button>
+                        <a href="/workout" class="btn btn-warning">
+                            <i class="fa-solid fa-circle-xmark"></i> Cancel
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <%- include ../partials/footer.ejs %>
