@@ -14,8 +14,6 @@ function requireAuth(req, res, next) {
     next();
 }
 
-// Every workout page and operation requires an authenticated session.
-router.use(requireAuth);
 /* Read Operation */
 router.get('/', async (req, res, next) => {
     try {
